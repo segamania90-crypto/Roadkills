@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://d1v5opj335hcf"]
+
+[ext_resource type="PackedScene" uid="uid://drxev77h2gnda" path="res://background/background_2.tscn" id="1_x7jl0"]
+[ext_resource type="PackedScene" uid="uid://d0wbbiuhbfvbp" path="res://main level/tile_map.tscn" id="2_2jrtf"]
+[ext_resource type="PackedScene" uid="uid://crpyeh64ig07o" path="res://vehicle/vehicle.tscn" id="2_q65fj"]
+[ext_resource type="Script" uid="uid://c2ds6ok336sq7" path="res://skeleton/skeleton_spawner.gd" id="9_34jin"]
+[ext_resource type="PackedScene" uid="uid://b38i57f4802kc" path="res://skeleton/skeleton.tscn" id="9_eta5n"]
+[ext_resource type="Script" uid="uid://c3hcxsa618bfd" path="res://main level/barrel_spawner.gd" id="11_34jin"]
+[ext_resource type="PackedScene" uid="uid://cowy5gthila8c" path="res://buttons/Buttons.tscn" id="12_bjuw4"]
+
+[sub_resource type="GDScript" id="GDScript_2jrtf"]
+script/source = "extends Node2D
+
+@export var speed = 0.1
+var tile_scene = preload(\"res://main level/tile_map.tscn\")
+var last_tile: Node
+
+func _ready():
+	last_tile = $Map/TileMap
+	last_tile.set(\"spawner\", self)
+
+func spawn_next_tile(after_x: float):
+	var newTile = tile_scene.instantiate()
+	newTile.position.x = after_x + 2582
+	$Map.add_child(newTile)
+	newTile.set(\"spawner\", self)
+	last_tile = newTile
+
+func _physics_process(delta: float) -> void:
+	position.x -= speed * delta
+"
+
+[sub_resource type="SystemFont" id="SystemFont_eta5n"]
+
+[node name="Main Level" type="Node2D"]
+script = SubResource("GDScript_2jrtf")
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="Background 2" parent="Map" instance=ExtResource("1_x7jl0")]
+
+[node name="TileMap" parent="Map" instance=ExtResource("2_2jrtf")]
+
+[node name="Vehicle" parent="." instance=ExtResource("2_q65fj")]
+position = Vector2(384, 604)
+rotation = -0.0005120357
+scale = Vector2(0.97886777, 0.9033619)
+
+[node name="Counter" type="Label" parent="Vehicle"]
+offset_left = -314.4096
+offset_top = -507.16956
+offset_right = -66.110565
+offset_bottom = -440.38397
+scale = Vector2(2.3802216, 1.7797095)
+theme_override_colors/font_color = Color(0.49019608, 0.9764706, 0.015686275, 0.9490196)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_eta5n")
+theme_override_font_sizes/font_size = 31
+text = "KILLED: 0"
+
+[node name="SkeletonSpawner" type="Node2D" parent="."]
+script = ExtResource("9_34jin")
+
+[node name="Skeleton" parent="SkeletonSpawner" instance=ExtResource("9_eta5n")]
+position = Vector2(2246, 571)
+
+[node name="BarrelSpawner" type="Node2D" parent="."]
+script = ExtResource("11_34jin")
+
+[node name="Buttons" parent="." instance=ExtResource("12_bjuw4")]

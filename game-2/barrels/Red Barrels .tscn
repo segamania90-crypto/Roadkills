@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://dt64rvgoxsmwq"]
+
+[ext_resource type="Texture2D" uid="uid://lqe7y4lg68y2" path="res://barrels/Fuel1.png" id="1_if10j"]
+[ext_resource type="Script" uid="uid://g3g1ncg8kc46" path="res://barrels/red barrels.gd" id="1_qdjj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqe3r"]
+atlas = ExtResource("1_if10j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhee1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqe3r")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h1v2b"]
+radius = 13.0
+height = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qdjj8"]
+
+[node name="Red Barrel" type="CharacterBody2D" groups=["barrel"]]
+scale = Vector2(2.3709562, 2.2447438)
+script = ExtResource("1_qdjj8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(1.1762066, 1.2361943)
+sprite_frames = SubResource("SpriteFrames_qhee1")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_h1v2b")
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(-0.9790866, 0.8944024)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(1.2913822, 1.9845452)
+shape = SubResource("CircleShape2D_qdjj8")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

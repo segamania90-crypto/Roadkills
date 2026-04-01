@@ -1,0 +1,149 @@
+[gd_scene load_steps=18 format=3 uid="uid://b38i57f4802kc"]
+
+[ext_resource type="Texture2D" uid="uid://bk62m3glh44n8" path="res://skeleton/skelleton sheet.png" id="1_3j17k"]
+[ext_resource type="AudioStream" uid="uid://bcyq37xevpglm" path="res://sfx/universfield-punch-04-383965.mp3" id="2_8dwrr"]
+
+[sub_resource type="GDScript" id="GDScript_3j17k"]
+script/source = "extends Area2D
+
+@onready var hit_sound = $Death
+
+func _ready() -> void:
+	add_to_group(\"skeleton\")
+	$AnimatedSprite2D.play(\"idle\")
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"vehicle\"):
+		die()
+
+func die():
+	Input.vibrate_handheld(200)
+	var label = get_tree().get_root().get_node(\"Main Level/Vehicle/Counter\")
+	label.text = \"KILLED: \" + str(int(label.text.split(\": \")[1]) + 1)
+	$CollisionShape2D.set_deferred(\"disabled\", true)
+	$AnimatedSprite2D.animation = \"death\"
+	$AnimatedSprite2D.play()
+	$Death.play()
+	await $AnimatedSprite2D.animation_finished
+	queue_free()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ndtws"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8phb8"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(700, 840, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbq12"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(350, 840, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5ci1"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(0, 840, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs47n"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(2800, 1050, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieqrv"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(2450, 1050, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxxbl"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(2100, 1050, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dwrr"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(0, 210, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrf56"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(350, 210, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqgdn"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(700, 210, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xl8o"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(0, 0, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd5up"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(350, 0, 350, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73gel"]
+atlas = ExtResource("1_3j17k")
+region = Rect2(700, 0, 350, 210)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8phb8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8phb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbq12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5ci1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs47n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ieqrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxxbl")
+}],
+"loop": false,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8dwrr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrf56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqgdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xl8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd5up")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73gel")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Skeleton" type="Area2D" groups=["skeleton"]]
+scale = Vector2(2.4013233, 2.1452804)
+script = SubResource("GDScript_3j17k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.1089497, 1.4549482)
+shape = SubResource("CircleShape2D_ndtws")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4.999999)
+scale = Vector2(0.087678835, 0.18146245)
+sprite_frames = SubResource("SpriteFrames_8phb8")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_8dwrr")
+volume_db = 5.005
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

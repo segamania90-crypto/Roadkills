@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://cowy5gthila8c"]
+
+[ext_resource type="Texture2D" uid="uid://dl6y0dxk7f4he" path="res://buttons/keyboard_171.png" id="1_vk0oo"]
+[ext_resource type="Texture2D" uid="uid://drkoffi3ewmx0" path="res://buttons/keyboard_172.png" id="2_ftlva"]
+[ext_resource type="Texture2D" uid="uid://bhhl2xlgeol2h" path="res://buttons/keyboard_25.png" id="3_hsgwh"]
+
+[node name="Buttons" type="CanvasLayer"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gas" type="TouchScreenButton" parent="VBoxContainer"]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(89, 527)
+scale = Vector2(4.59375, 4.058356)
+texture_normal = ExtResource("3_hsgwh")
+action = "gas"
+
+[node name="Up" type="TouchScreenButton" parent="VBoxContainer"]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(1123, 442)
+scale = Vector2(3.8437471, 3.2499998)
+texture_normal = ExtResource("1_vk0oo")
+action = "up"
+
+[node name="Down" type="TouchScreenButton" parent="VBoxContainer"]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(1125, 586.00006)
+scale = Vector2(3.8749986, 3.187501)
+texture_normal = ExtResource("2_ftlva")
+action = "down"

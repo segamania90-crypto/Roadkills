@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://csqf455jgqhnv"]
+
+[ext_resource type="Script" uid="uid://c41wwybtp7tjr" path="res://menu/menu.gd" id="1_6nwqt"]
+[ext_resource type="Texture2D" uid="uid://doyumxvcytwuy" path="res://buttons/Start Button.png" id="1_g18jx"]
+[ext_resource type="Texture2D" uid="uid://0n0x20kpl447" path="res://buttons/Quit Button.png" id="2_6nwqt"]
+[ext_resource type="PackedScene" uid="uid://gyq278rtd8g3" path="res://background/backgrond_1.tscn" id="4_pbjm4"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Backgrond 1" parent="." instance=ExtResource("4_pbjm4")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(300, 80)
+anchors_preset = -1
+anchor_left = 0.43100002
+anchor_top = 0.44200003
+anchor_right = 0.43100002
+anchor_bottom = 0.44200003
+offset_left = -146.68005
+offset_top = -106.24002
+offset_right = 587.0343
+offset_bottom = 359.75998
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Menu" type="VBoxContainer" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 50
+alignment = 1
+script = ExtResource("1_6nwqt")
+
+[node name="Start" type="Button" parent="CanvasLayer/CenterContainer/Menu"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+icon = ExtResource("1_g18jx")
+
+[node name="Quit" type="Button" parent="CanvasLayer/CenterContainer/Menu"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+icon = ExtResource("2_6nwqt")
+
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Menu/Start" to="CanvasLayer/CenterContainer/Menu" method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/CenterContainer/Menu/Quit" to="CanvasLayer/CenterContainer/Menu" method="_on_quit_pressed"]
